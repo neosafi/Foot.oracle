@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #050807;
+  --surface: #0a110e;
+  --panel: #101915;
+  --green: #00f58a;
+  --green-dark: #00c878;
+  --gold: #d6ae52;
+  --paper: #f5f7f5;
+  --muted: #89958e;
+  --line: rgba(255, 255, 255, 0.08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--green); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+.display {
+  font-family: "Arial Narrow", "Helvetica Neue", sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.container-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+}
+
+.hairline { border: 1px solid var(--line); }
+.muted { color: var(--muted); }
+.green { color: var(--green); }
+.gold { color: var(--gold); }
+
+.reveal {
+  animation: reveal .72s cubic-bezier(.2,.75,.25,1) both;
+}
+.reveal-delay { animation-delay: .12s; }
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pitch-grid {
+  background-image:
+    linear-gradient(rgba(0,245,138,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,138,.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(circle at 72% 34%, rgba(0,245,138,.13), transparent 18rem),
+    radial-gradient(circle at 48% 100%, rgba(214,174,82,.08), transparent 20rem);
+}
+
+.ticker {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  overflow: hidden;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 24s linear infinite;
+}
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+.chart-grid line { stroke: rgba(255,255,255,.07); }
+.recharts-cartesian-axis-tick-value { fill: #89958e; font-size: 11px; }
+.recharts-default-tooltip { border: 0 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
