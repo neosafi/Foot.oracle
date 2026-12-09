@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Privacy Policy", description: "FOOT.ORACLE privacy policy." };
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "FOOT.ORACLE privacy policy.",
+  alternates: { canonical: "/privacy" },
+};
 
 export default function PrivacyPage() {
   return (
@@ -16,6 +20,8 @@ export default function PrivacyPage() {
           <p>No tracking technology is enabled by default in this implementation. Any future analytics integration should include appropriate consent, retention and opt-out controls.</p>
           <h2 className="text-base font-bold text-white">External links</h2>
           <p>The Instagram link directs visitors to a third-party platform governed by its own privacy policy.</p>
+          <h2 className="text-base font-bold text-white">Future integrations</h2>
+          <p>Football providers, Supabase authentication and analytics must disclose their data use and keep private credentials exclusively on the server.</p>
         </div>
       </article>
     </main>

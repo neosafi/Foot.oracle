@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-export const metadata: Metadata = { title: "Prediction History", description: "Verified football prediction history and transparent result records." };
+export const metadata: Metadata = {
+  title: "Prediction History",
+  description: "Verified football prediction history and transparent result records.",
+  alternates: { canonical: "/history" },
+};
 
 export default function HistoryPage() {
   return (

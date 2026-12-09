@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Camera, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 const links = [
   { label: "Home", href: "/" },
+  { label: "Results", href: "/results" },
   { label: "Predictions", href: "/predictions" },
-  { label: "Match Analysis", href: "/statistics" },
   { label: "Statistics", href: "/statistics" },
+  { label: "History", href: "/history" },
   { label: "About", href: "/about" },
 ];
 
@@ -29,6 +30,7 @@ export function Wordmark({ compact = false }: { compact?: boolean }) {
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -40,6 +42,18 @@ export function Header() {
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   return (
@@ -62,13 +76,13 @@ export function Header() {
               Explore Predictions
             </Link>
           </div>
-          <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)} className="grid h-11 w-11 place-items-center border border-white/10 lg:hidden">
+          <button ref={menuButtonRef} type="button" aria-label={open ? "Close menu" : "Open menu"} aria-controls="mobile-navigation" aria-expanded={open} onClick={() => setOpen(!open)} className="grid h-11 w-11 place-items-center border border-white/10 lg:hidden">
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </header>
       {open && (
-        <div className="fixed inset-0 z-30 bg-[var(--ink)] px-4 pt-[92px] lg:hidden">
+        <div id="mobile-navigation" className="fixed inset-0 z-30 bg-[var(--ink)] px-4 pt-[92px] lg:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col border-t border-white/10">
             {links.map((link, index) => (
               <Link key={link.label} href={link.href} onClick={() => setOpen(false)} className="flex h-[64px] items-center justify-between border-b border-white/10 text-lg font-bold">

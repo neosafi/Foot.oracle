@@ -15,10 +15,13 @@ export function Footer() {
             </p>
           </div>
           <nav aria-label="Footer navigation" className="grid gap-3 text-sm">
+            <Link className="hover:text-[var(--green)]" href="/results">Results</Link>
             <Link className="hover:text-[var(--green)]" href="/predictions">Predictions</Link>
             <Link className="hover:text-[var(--green)]" href="/statistics">Statistics</Link>
             <Link className="hover:text-[var(--green)]" href="/history">History</Link>
             <Link className="hover:text-[var(--green)]" href="/about">About</Link>
+            <Link className="hover:text-[var(--green)]" href="/methodology">Methodology</Link>
+            <Link className="hover:text-[var(--green)]" href="/contact">Contact</Link>
           </nav>
           <nav aria-label="Legal and social" className="grid gap-3 text-sm">
             <a className="flex items-center gap-2 hover:text-[var(--green)]" href={siteConfig.instagram} target="_blank" rel="noreferrer"><Camera size={15}/>Instagram</a>

@@ -1,10 +1,16 @@
 import type { Prediction } from "@/types/prediction";
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 
 export function PredictionCard({ prediction }: { prediction: Prediction }) {
   const date = new Date(prediction.kickoffAt);
   return (
-    <article className="group border border-white/10 bg-[var(--panel)] transition hover:-translate-y-1 hover:border-[var(--green)]/35">
+    <Link
+      href={`/matches/${prediction.fixtureId}`}
+      aria-label={`View match analysis for ${prediction.homeTeam} versus ${prediction.awayTeam}`}
+      className="group block border border-white/10 bg-[var(--panel)] transition hover:-translate-y-1 hover:border-[var(--green)]/35"
+    >
+    <article>
       <header className="flex h-12 items-center justify-between border-b border-white/8 px-4">
         <div className="flex items-center gap-2">
           <span className="h-1.5 w-1.5 bg-[var(--gold)]" />
@@ -52,5 +58,6 @@ export function PredictionCard({ prediction }: { prediction: Prediction }) {
         <ArrowUpRight size={15} className="text-[var(--muted)] transition group-hover:text-[var(--green)]" />
       </footer>
     </article>
+    </Link>
   );
 }

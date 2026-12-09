@@ -7,6 +7,7 @@ import { PredictionCard } from "@/components/predictions/PredictionCard";
 export const metadata: Metadata = {
   title: "Predictions",
   description: "Explore clearly labeled demo football predictions and score probabilities.",
+  alternates: { canonical: "/predictions" },
 };
 
 export default async function PredictionsPage({
@@ -15,7 +16,8 @@ export default async function PredictionsPage({
   searchParams: Promise<{ competition?: string }>;
 }) {
   const { competition } = await searchParams;
-  const predictions = await getFeaturedPredictions();
+  const result = await getFeaturedPredictions();
+  const predictions = result.predictions;
   const filtered = competition
     ? predictions.filter((item) => item.competition.toLowerCase() === competition.toLowerCase())
     : predictions;
@@ -40,7 +42,9 @@ export default async function PredictionsPage({
               <PredictionCard key={prediction.id} prediction={prediction} />
             )) : (
               <div className="col-span-full border border-white/10 p-8 text-sm text-[var(--muted)]">
-                No demo fixtures are listed for this competition.
+                {competition
+                  ? `No fixtures are listed for ${competition}.`
+                  : result.message ?? "No prediction data is currently available."}
               </div>
             )}
           </div>

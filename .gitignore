@@ -15,7 +15,9 @@
 /playwright-report
 
 # local environment files
+.env
 .env*.local
+!.env.example
 
 # logs
 npm-debug.log*
@@ -30,4 +32,3 @@ pnpm-debug.log*
 
 # TypeScript
 *.tsbuildinfo
-next-env.d.ts

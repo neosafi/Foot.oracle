@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Terms of Use", description: "FOOT.ORACLE terms of use and responsible content disclaimer." };
+export const metadata: Metadata = {
+  title: "Terms of Use",
+  description: "FOOT.ORACLE terms of use and responsible content disclaimer.",
+  alternates: { canonical: "/terms" },
+};
 
 export default function TermsPage() {
   return (
@@ -16,6 +20,8 @@ export default function TermsPage() {
           <p>Content must not be interpreted as investment or betting advice. Users remain responsible for decisions made from general football information.</p>
           <h2 className="text-base font-bold text-white">Demo information</h2>
           <p>Where the interface presents cards marked DEMO, the names, fixtures and probabilities are fictional UI examples and must not be treated as real predictions.</p>
+          <h2 className="text-base font-bold text-white">Responsible gambling</h2>
+          <p>Content is informational and does not encourage betting. Anyone choosing to wager should set limits, never chase losses and seek local support resources if gambling stops being safe or enjoyable.</p>
         </div>
       </article>
     </main>

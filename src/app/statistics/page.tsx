@@ -6,6 +6,7 @@ import { Statistics } from "@/components/sections/Statistics";
 export const metadata: Metadata = {
   title: "Match Analysis",
   description: "Explore the match-analysis framework and demonstration probability distribution.",
+  alternates: { canonical: "/statistics" },
 };
 
 export default function StatisticsPage() {

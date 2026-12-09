@@ -16,7 +16,7 @@ describe("demo predictions", () => {
   it("marks demo fixtures explicitly", () => {
     expect(demoPredictions.length).toBeGreaterThan(0);
     for (const prediction of demoPredictions) {
-      expect(prediction.status).toBeTruthy();
+      expect(prediction.status).toBe("demo");
     }
   });
 });

@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-export const metadata: Metadata = { title: "About", description: "Learn about the FOOT.ORACLE football analysis approach." };
+export const metadata: Metadata = {
+  title: "About",
+  description: "Learn about the FOOT.ORACLE football analysis approach.",
+  alternates: { canonical: "/about" },
+};
 
 export default function AboutPage() {
   return (
