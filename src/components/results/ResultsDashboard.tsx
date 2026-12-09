@@ -542,9 +542,21 @@ export function ResultsDashboard({ centerDate, initialResult }: ResultsDashboard
                         <span className="block truncate text-sm font-black text-white">
                           {group.fixture.league.name}
                         </span>
-                        <span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.13em] text-[var(--muted)]">
-                          {group.fixture.league.country || "Country unavailable"} · {group.fixtures.length} match
+                        <span className="mt-1 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.13em] text-[var(--muted)]">
+                          {group.fixture.league.flag && (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={group.fixture.league.flag}
+                              alt=""
+                              className="h-3 w-4 shrink-0 object-cover"
+                              loading="lazy"
+                            />
+                          )}
+                          <span className="truncate">{group.fixture.league.country || "Country unavailable"}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{group.fixtures.length} match
                           {group.fixtures.length === 1 ? "" : "es"}
+                          </span>
                         </span>
                       </span>
                     </span>

@@ -9,8 +9,10 @@ import type {
   FixtureDetails,
   FixtureDetailResult,
   FootballFixture,
+  FootballLineupPlayer,
   FootballStatistic,
 } from "@/services/football/types";
+import { playerPhotoUrl } from "@/services/football/assets";
 import { RetryButton } from "./RetryButton";
 
 function ScorePair({ fixture }: { fixture: FootballFixture }) {
@@ -87,6 +89,39 @@ function valueFor(stat: FootballStatistic | undefined): string {
   return String(stat.value);
 }
 
+function LineupPlayers({
+  players,
+  emptyLabel,
+}: {
+  players: FootballLineupPlayer[];
+  emptyLabel: string;
+}) {
+  if (!players.length) {
+    return <p className="mt-2 text-xs leading-5 text-[#bdc6c1]">{emptyLabel}</p>;
+  }
+
+  return (
+    <ul className="mt-2 space-y-1.5">
+      {players.map((player, index) => {
+        const photo = playerPhotoUrl(player.id);
+        return (
+          <li key={player.id ?? `${player.name}-${index}`} className="flex min-w-0 items-center gap-2.5">
+            <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-full border border-white/10 bg-white/[0.04] text-[10px] font-black text-[var(--green)]">
+              {photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={photo} alt="" className="h-full w-full object-cover" loading="lazy" />
+              ) : (
+                player.name.slice(0, 1).toUpperCase()
+              )}
+            </span>
+            <span className="truncate text-xs text-[#bdc6c1]">{player.name}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function unavailableMessage(details: FixtureDetails, endpoint: string): string | null {
   return details.unavailable.find((item) => item.endpoint === endpoint)?.message ?? null;
 }
@@ -117,9 +152,19 @@ export function FixtureDetailsView({ details }: { details: FixtureDetails }) {
           </Link>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-[var(--gold)]">
-              <Trophy size={13} /> {fixture.league.name}
+              {fixture.league.logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={fixture.league.logo} alt="" className="h-5 w-5 object-contain" />
+              ) : (
+                <Trophy size={13} />
+              )}
+              {fixture.league.name}
             </p>
-            <span className="text-[10px] text-[#68756f]">
+            <span className="flex items-center gap-1.5 text-[10px] text-[#68756f]">
+              {fixture.league.flag && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={fixture.league.flag} alt="" className="h-3 w-4 object-cover" />
+              )}
               {fixture.league.country || "Country unavailable"}
             </span>
           </div>
@@ -276,15 +321,11 @@ export function FixtureDetailsView({ details }: { details: FixtureDetails }) {
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     <div>
                       <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-[var(--green)]">Starting XI</p>
-                      <p className="mt-2 text-xs leading-5 text-[#bdc6c1]">
-                        {lineup.startXI.length ? lineup.startXI.join(" · ") : "Not provided"}
-                      </p>
+                      <LineupPlayers players={lineup.startXI} emptyLabel="Not provided" />
                     </div>
                     <div>
                       <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-[var(--gold)]">Substitutes</p>
-                      <p className="mt-2 text-xs leading-5 text-[#bdc6c1]">
-                        {lineup.substitutes.length ? lineup.substitutes.join(" · ") : "Not provided"}
-                      </p>
+                      <LineupPlayers players={lineup.substitutes} emptyLabel="Not provided" />
                     </div>
                   </div>
                 </div>

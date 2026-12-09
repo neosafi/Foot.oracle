@@ -3,8 +3,14 @@ import type {
   FootballEvent,
   FootballFixture,
   FootballLineup,
+  FootballLineupPlayer,
   FootballTeamStatistics,
 } from "./types";
+import {
+  competitionLogoUrl,
+  countryFlagUrl,
+  teamLogoUrl,
+} from "./assets";
 
 type ApiObject = Record<string, unknown>;
 
@@ -227,15 +233,15 @@ export function normalizeFixture(value: unknown): FootballFixture | null {
     statusCode: normalizedStatus.code,
     statusLabel: normalizedStatus.label,
     elapsed: normalizedStatus.elapsed,
-    home: { id: homeId, name: homeName, logo: asText(home?.logo) },
-    away: { id: awayId, name: awayName, logo: asText(away?.logo) },
+    home: { id: homeId, name: homeName, logo: teamLogoUrl(homeId) },
+    away: { id: awayId, name: awayName, logo: teamLogoUrl(awayId) },
     league: {
       id: leagueId,
       name: leagueName,
       country: country ?? "",
       countryCode,
-      logo: leagueLogo,
-      flag: countryFlag,
+      logo: competitionLogoUrl(leagueId) ?? leagueLogo,
+      flag: countryFlagUrl(countryCode, countryFlag),
       season,
       round: asText(league?.round),
     },
@@ -267,20 +273,18 @@ export function normalizeLineups(value: unknown): FootballLineup[] {
     const teamName = asText(team?.name);
     if (!teamName) return [];
 
-    const startXI = Array.isArray(lineup?.startXI)
-      ? lineup.startXI.flatMap((entry) => {
-          const player = asObject(entry);
-          const name = asText(player?.player && asObject(player.player)?.name);
-          return name ? [name] : [];
-        })
-      : [];
-    const substitutes = Array.isArray(lineup?.substitutes)
-      ? lineup.substitutes.flatMap((entry) => {
-          const player = asObject(entry);
-          const name = asText(player?.player && asObject(player.player)?.name);
-          return name ? [name] : [];
-        })
-      : [];
+    const normalizePlayers = (entries: unknown): FootballLineupPlayer[] =>
+      Array.isArray(entries)
+        ? entries.flatMap((entry) => {
+            const playerRecord = asObject(entry);
+            const player = asObject(playerRecord?.player);
+            const name = asText(player?.name);
+            return name ? [{ id: asId(player?.id), name }] : [];
+          })
+        : [];
+
+    const startXI = normalizePlayers(lineup?.startXI);
+    const substitutes = normalizePlayers(lineup?.substitutes);
 
     return [{
       teamName,

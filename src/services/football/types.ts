@@ -72,8 +72,13 @@ export interface FootballLineup {
   teamName: string;
   coachName: string | null;
   formation: string | null;
-  startXI: string[];
-  substitutes: string[];
+  startXI: FootballLineupPlayer[];
+  substitutes: FootballLineupPlayer[];
+}
+
+export interface FootballLineupPlayer {
+  id: number | null;
+  name: string;
 }
 
 export interface FixtureDetails {
